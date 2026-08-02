@@ -1,11 +1,12 @@
 <?php
 
 session_start();
+ob_start();
 require_once __DIR__ . "/../config/koneksi.php";
 
 
 
-if(!isset($_SESSION['login'])){
+if (!isset($_SESSION['login'])) {
     header("Location: ../login.php");
     exit;
 }
@@ -216,96 +217,8 @@ $kategori = pg_query($conn, "SELECT * FROM kategori ORDER BY id_kategori ASC");
 
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../bootstrap/css/bootstrap.min.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
-    <title>Data Buku</title>
-
-    <style>
-        * {
-            font-family: "Manrope", sans-serif;
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        .container{
-            margin-top: 80px;
-            margin-bottom: 80px;
-        }
-
-        .container-form {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding-left: 20px;
-            padding-right: 20px;
-            margin-top: 50px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .card {
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
-        }
-
-        .card-header {
-            padding: 15px 20px;
-            font-weight: bold;
-        }
-
-        .table {
-            margin-bottom: 0;
-        }
-
-        .table thead th {
-            background: #0d6efd;
-            color: white;
-            text-align: center;
-            vertical-align: middle;
-        }
-
-        .table td {
-            vertical-align: middle;
-        }
-
-        .table img {
-            width: 70px;
-            height: 90px;
-            object-fit: cover;
-            border-radius: 8px;
-        }
-
-        .btn {
-            border-radius: 8px;
-            margin: 2px;
-        }
-
-        .btn-warning {
-            color: white;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            transition: .2s;
-        }
-    </style>
-</head>
-
-<?php require_once __DIR__ . "/../components/navbar.php"; ?>
-
-<body>
-  <div class="container">
-      <div class="container-form">
+<div class="container">
+    <div class="container-form">
         <form action="" method="POST" enctype="multipart/form-data">
             <?php if ($edit) { ?>
 
@@ -395,7 +308,7 @@ $kategori = pg_query($conn, "SELECT * FROM kategori ORDER BY id_kategori ASC");
 
 
     <?php
-        $data = pg_query($conn, "
+    $data = pg_query($conn, "
         SELECT
             b.id_buku,
             b.judul,
@@ -411,7 +324,7 @@ $kategori = pg_query($conn, "SELECT * FROM kategori ORDER BY id_kategori ASC");
         ORDER BY b.id_buku DESC
         ");
 
-        ?>
+    ?>
 
     <!-- Menampilkan Data -->
     <div class="container-fluid px-5 mt-4">
@@ -484,8 +397,9 @@ $kategori = pg_query($conn, "SELECT * FROM kategori ORDER BY id_kategori ASC");
         </div>
     </div>
 
-  </div>
-  <link rel="stylesheet" href="/bootstrap/js/bootstrap.min.js">
-</body>
+</div>
 
-</html>
+<?php
+$content = ob_get_clean();
+$title = 'admin buku';
+require 'layout.php';
