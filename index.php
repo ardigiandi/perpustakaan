@@ -9,6 +9,10 @@ if (!isset($_SESSION['login'])) {
     exit;
 }
 
+if($_SESSION['role'] != 'anggota'){
+    header('Location: admin/buku.php');
+}
+
 ?>
 
 <div>

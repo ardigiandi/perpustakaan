@@ -63,7 +63,7 @@
 
 
         .footer {
-            background: #1D4ED8;
+            background: purple;
             color: #fff;
             text-align: center;
             padding: 10px;
@@ -76,9 +76,9 @@
     <div class="wrapper">
         <div class="sidebar">
             <div>
-                <a href="index.php">Home</a>
                 <a href="buku.php">Buku</a>
-                <a href="riwayat.php">Riwayat</a>
+                <a href="tambah.php">Tambah</a>
+                <a href="peminjaman.php">Peminjaman</a>
             </div>
             <?php
             if ($_SESSION = ['role'] == 'admin') { ?>
@@ -96,7 +96,8 @@
             <?= $content ?? '' ?>
         </div>
     </div>
-    <div class="footer">&copy; <?= date('Y') ?> MyWebsite</div>
-</body>
+    <div class="footer">&copy; <?= date('Y') ?> MyWebsite</div>    
 
+    <script src="../bootstrap/js/bootstrap.min.js"></script>
+</body>
 </html>
